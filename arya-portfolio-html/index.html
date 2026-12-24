@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portofolio Arya Bagus Adipranata — mahasiswa Teknik Informatika UNESA dan web developer.">
+  <meta name="theme-color" content="#FBF4E6">
+  <title>Arya Bagus Adipranata — Web Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Langsung ke konten</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Arya — kembali ke atas">arya<span>.</span></a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-controls="navMenu" aria-expanded="false" aria-label="Buka menu navigasi">
+        <i data-lucide="menu" class="nav-toggle-icon nav-toggle-open"></i>
+        <i data-lucide="x" class="nav-toggle-icon nav-toggle-close"></i>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Navigasi utama">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#about">Tentang</a></li>
+          <li><a class="nav-link" href="#projects">Proyek</a></li>
+          <li><a class="nav-link" href="#skills">Keahlian</a></li>
+          <li><a class="nav-link" href="#experience">Pengalaman</a></li>
+          <li><a class="nav-link" href="#contact">Kontak</a></li>
+        </ul>
+        <a class="nav-cta" href="mailto:adiprants@gmail.com">Hubungi saya <i data-lucide="arrow-up-right" class="ico ico--sm"></i></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="home">
+      <div class="hero-decor" aria-hidden="true">
+        <span class="blob blob--orange"></span>
+        <span class="blob blob--green"></span>
+        <span class="blob blob--lav"></span>
+        <span class="spark spark--1"><i data-lucide="sparkles"></i></span>
+        <span class="spark spark--2"><i data-lucide="code-xml"></i></span>
+        <span class="spark spark--3"><i data-lucide="zap"></i></span>
+        <span class="spark spark--4"><i data-lucide="rocket"></i></span>
+      </div>
+
+      <div class="wrap hero-inner">
+        <div class="hero-top">
+          <span class="pill pill--green hero-badge hero-badge--green"><span class="status-dot" aria-hidden="true"></span>Open to Internship</span>
+          <h1 class="hero-title">Portofolio<br>Web Developer</h1>
+          <span class="pill pill--outline hero-badge hero-badge--web">Web Application Design</span>
+        </div>
+
+        <div class="hero-stage">
+          <div class="hero-side hero-side--left">
+            <span class="pill pill--outline hero-badge">Frontend &amp; Backend</span>
+            <div class="hero-side-bottom">
+              <p class="hero-name">Saya<br>Arya Bagus<br>Adipranata</p>
+              <div class="hero-icons" aria-hidden="true">
+                <span class="hero-icon"><i class="devicon-html5-plain colored"></i></span>
+                <span class="hero-icon hero-icon--js"><i class="devicon-javascript-plain colored"></i></span>
+                <span class="hero-icon hero-icon--php"><i class="devicon-php-plain colored"></i></span>
+                <span class="hero-icon hero-icon--laravel"><i class="devicon-laravel-original colored"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-portrait">
+            <div class="portrait-block" aria-hidden="true"></div>
+            <!-- Foto potret transparan. Ganti assets/profile.png untuk memperbarui foto. -->
+            <img class="portrait-img" src="assets/profile.png" alt="Arya Bagus Adipranata" width="700" height="964" loading="eager" fetchpriority="high" decoding="async">
+          </div>
+
+          <div class="hero-side hero-side--right">
+            <span class="pill pill--orange hero-badge">Selected Project</span>
+            <p class="hero-student">Student<br>From<br>UNESA<br>Surabaya</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FEATURED SHOWCASE (PURPLE) ===================== -->
+    <section class="showcase" id="featured" aria-labelledby="showcaseTitle">
+      <div class="wrap">
+        <div class="showcase-chips">
+          <span class="chip-lite"><i data-lucide="sparkles"></i>Featured Work</span>
+          <span class="chip-lite"><i data-lucide="layers"></i>Web &amp; App</span>
+          <span class="chip-lite"><i data-lucide="clock"></i>2024 — 2026</span>
+        </div>
+
+        <div class="showcase-head">
+          <h2 class="showcase-title" id="showcaseTitle">Selected Projects</h2>
+          <a class="showcase-more" href="#projects">Semua proyek <i data-lucide="arrow-down-right" class="ico ico--sm"></i></a>
+        </div>
+
+        <div class="showcase-body">
+          <div class="showcase-panel">
+            <!-- Screen 1 : Website Kelurahan Betet -->
+            <div class="app-screen app-screen--teal" role="img" aria-label="Pratinjau desain Website Kelurahan Betet">
+              <div class="scr-banner">
+                <div class="scr-topbar">
+                  <span class="scr-round"><i data-lucide="arrow-left"></i></span>
+                  <span class="scr-label">Kelurahan Betet</span>
+                  <span class="scr-round"><i data-lucide="search"></i></span>
+                </div>
+                <p class="scr-banner-title">Layanan Warga<br>Kota Kediri</p>
+                <svg class="scr-skyline" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true">
+                  <g fill="#3F8FAE" opacity=".5">
+                    <rect x="6" y="34" width="22" height="46"/><rect x="32" y="20" width="16" height="60"/><rect x="52" y="42" width="26" height="38"/><rect x="82" y="12" width="20" height="68"/><rect x="106" y="30" width="14" height="50"/><rect x="124" y="22" width="26" height="58"/><rect x="154" y="38" width="18" height="42"/><rect x="176" y="16" width="22" height="64"/><rect x="202" y="34" width="16" height="46"/><rect x="222" y="24" width="26" height="56"/><rect x="252" y="40" width="16" height="40"/><rect x="272" y="18" width="22" height="62"/>
+                  </g>
+                  <g fill="#255E76" opacity=".45">
+                    <rect x="37" y="28" width="6" height="6"/><rect x="87" y="22" width="10" height="6"/><rect x="129" y="32" width="14" height="6"/><rect x="181" y="26" width="12" height="6"/><rect x="228" y="34" width="14" height="6"/><rect x="277" y="30" width="12" height="6"/>
+                  </g>
+                </svg>
+                <div class="scr-searchbar"><span>Cari layanan atau informasi</span><span class="scr-searchbtn"><i data-lucide="search"></i></span></div>
+              </div>
+              <div class="scr-content">
+                <p class="scr-eyebrow">Menu Utama</p>
+                <ul class="scr-rows">
+                  <li><span class="scr-ico"><i data-lucide="landmark"></i></span><span class="scr-rowtext">Profil Kelurahan</span><i data-lucide="chevron-right" class="scr-chev"></i></li>
+                  <li><span class="scr-ico"><i data-lucide="newspaper"></i></span><span class="scr-rowtext">Berita &amp; Agenda</span><i data-lucide="chevron-right" class="scr-chev"></i></li>
+                  <li><span class="scr-ico"><i data-lucide="file-text"></i></span><span class="scr-rowtext">Layanan Surat</span><i data-lucide="chevron-right" class="scr-chev"></i></li>
+                  <li><span class="scr-ico"><i data-lucide="message-square"></i></span><span class="scr-rowtext">Pengaduan Warga</span><i data-lucide="chevron-right" class="scr-chev"></i></li>
+                </ul>
+                <div class="scr-btn-dark">Kunjungi Website</div>
+                <p class="scr-footnote">kelurahanbetet.kotakediri.go.id</p>
+              </div>
+            </div>
+
+            <!-- Screen 2 : Jelajah.in -->
+            <div class="app-screen app-screen--blue" role="img" aria-label="Pratinjau desain aplikasi Jelajah.in">
+              <div class="scr-content scr-content--pad">
+                <div class="scr-topbar">
+                  <span class="scr-round scr-round--soft"><i data-lucide="chevron-left"></i></span>
+                  <span class="scr-wordmark">jelajah<span>.in</span></span>
+                  <span class="scr-round scr-round--soft"><i data-lucide="heart"></i></span>
+                </div>
+                <p class="scr-title">Cari Tujuan<br>Wisata</p>
+                <p class="scr-sub">Temukan destinasi terbaik di Indonesia.</p>
+                <div class="scr-tabs"><span class="scr-tab is-on">Jelajah</span><span class="scr-tab">Rencana</span></div>
+                <div class="scr-filters"><span class="is-on">Semua</span><span>Pantai</span><span>Gunung</span></div>
+                <div class="scr-result">
+                  <span class="scr-thumb scr-thumb--sea"><i data-lucide="waves"></i></span>
+                  <div class="scr-result-body">
+                    <div class="scr-result-top"><strong>Danau Toba</strong><span class="scr-rate">4.9 ★</span></div>
+                    <small>Sumatra Utara · 2 hari 1 malam</small>
+                    <div class="scr-result-foot"><span class="scr-price">Rp 950rb</span><span class="scr-link">Lihat detail</span></div>
+                  </div>
+                </div>
+                <div class="scr-result">
+                  <span class="scr-thumb scr-thumb--mint"><i data-lucide="waves"></i></span>
+                  <div class="scr-result-body">
+                    <div class="scr-result-top"><strong>Raja Ampat</strong><span class="scr-rate">4.9 ★</span></div>
+                    <small>Papua Barat · 4 hari 3 malam</small>
+                    <div class="scr-result-foot"><span class="scr-price">Rp 2.4jt</span><span class="scr-link">Lihat detail</span></div>
+                  </div>
+                </div>
+                <div class="scr-result">
+                  <span class="scr-thumb scr-thumb--sun"><i data-lucide="mountain"></i></span>
+                  <div class="scr-result-body">
+                    <div class="scr-result-top"><strong>Gunung Bromo</strong><span class="scr-rate">4.8 ★</span></div>
+                    <small>Jawa Timur · 2 hari 1 malam</small>
+                    <div class="scr-result-foot"><span class="scr-price">Rp 750rb</span><span class="scr-link">Lihat detail</span></div>
+                  </div>
+                </div>
+                <div class="scr-bottomnav">
+                  <span class="is-on"><i data-lucide="house"></i>Beranda</span>
+                  <span><i data-lucide="search"></i>Cari</span>
+                  <span><i data-lucide="bookmark"></i>Simpan</span>
+                  <span><i data-lucide="user"></i>Profil</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Screen 3 : Website Warung Makan Bu Eni -->
+            <div class="app-screen app-screen--warm" role="img" aria-label="Pratinjau desain Website Warung Makan Bu Eni">
+              <div class="scr-content scr-content--pad">
+                <div class="scr-topbar">
+                  <span class="scr-brandline"><span class="scr-brand-dot"><i data-lucide="utensils"></i></span>Warung Bu Eni</span>
+                  <span class="scr-top-actions">
+                    <span class="scr-round scr-round--soft"><i data-lucide="search"></i></span>
+                    <span class="scr-round scr-round--soft"><i data-lucide="heart"></i></span>
+                  </span>
+                </div>
+                <p class="scr-title">Masakan Rumahan<br>Tiap Hari</p>
+                <div class="scr-thumbs">
+                  <span class="scr-tile scr-tile--sun"><i data-lucide="utensils"></i><small>Nasi</small></span>
+                  <span class="scr-tile scr-tile--orange"><i data-lucide="soup"></i><small>Soto</small></span>
+                  <span class="scr-tile scr-tile--mint"><i data-lucide="coffee"></i><small>Minum</small></span>
+                  <span class="scr-tile scr-tile--sky"><i data-lucide="cookie"></i><small>Camilan</small></span>
+                </div>
+                <div class="scr-sectionrow"><strong>Menu Favorit</strong><span>Lihat semua</span></div>
+                <div class="scr-menus">
+                  <div class="scr-menu"><span class="scr-menu-thumb scr-menu-thumb--sun"><i data-lucide="utensils"></i></span><strong>Ayam Penyet</strong><small>Rp 18rb</small></div>
+                  <div class="scr-menu"><span class="scr-menu-thumb scr-menu-thumb--orange"><i data-lucide="soup"></i></span><strong>Soto Ayam</strong><small>Rp 15rb</small></div>
+                </div>
+                <div class="scr-sectionrow"><strong>Suasana Warung</strong><span>4.9 ★</span></div>
+                <div class="scr-gallery"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>
+                <div class="scr-bottomnav">
+                  <span class="is-on"><i data-lucide="house"></i>Beranda</span>
+                  <span><i data-lucide="utensils"></i>Menu</span>
+                  <span><i data-lucide="heart"></i>Favorit</span>
+                  <span><i data-lucide="user"></i>Profil</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tilted phones -->
+          <div class="showcase-phones" aria-hidden="true">
+            <div class="phone phone--a">
+              <div class="phone-screen phone-screen--teal">
+                <div class="ph-banner">
+                  <div class="ph-top"><span class="ph-dot"><i data-lucide="arrow-left"></i></span><span class="ph-pill">Kelurahan Betet</span></div>
+                  <p class="ph-title">Layanan Warga<br>Kota Kediri</p>
+                  <div class="ph-search">Cari layanan… <i data-lucide="search"></i></div>
+                </div>
+                <div class="ph-body">
+                  <p class="ph-eyebrow">Menu Utama</p>
+                  <span class="ph-row"><i data-lucide="landmark"></i>Profil Kelurahan</span>
+                  <span class="ph-row"><i data-lucide="newspaper"></i>Berita &amp; Agenda</span>
+                  <span class="ph-row"><i data-lucide="file-text"></i>Layanan Surat</span>
+                  <span class="ph-row"><i data-lucide="message-square"></i>Pengaduan Warga</span>
+                  <div class="ph-btn">Kunjungi Website</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="phone phone--b">
+              <div class="phone-screen phone-screen--warm">
+                <div class="ph-body ph-body--pad">
+                  <div class="ph-top ph-top--warm">
+                    <span class="ph-brand"><i data-lucide="utensils"></i> Warung Bu Eni</span>
+                    <span class="ph-ic"><i data-lucide="search"></i></span>
+                  </div>
+                  <p class="ph-title ph-title--dark">Masakan Rumahan<br>Tiap Hari</p>
+                  <div class="ph-tiles">
+                    <span class="ph-tile ph-tile--sun"><i data-lucide="utensils"></i></span>
+                    <span class="ph-tile ph-tile--orange"><i data-lucide="soup"></i></span>
+                    <span class="ph-tile ph-tile--mint"><i data-lucide="coffee"></i></span>
+                    <span class="ph-tile ph-tile--sky"><i data-lucide="cookie"></i></span>
+                  </div>
+                  <div class="ph-rowhead"><strong>Menu Favorit</strong><small>Lihat semua</small></div>
+                  <div class="ph-menus">
+                    <div class="ph-menu"><span class="ph-menu-th"><i data-lucide="utensils"></i></span><strong>Ayam Penyet</strong><small>Rp 18rb</small></div>
+                    <div class="ph-menu"><span class="ph-menu-th ph-menu-th--orange"><i data-lucide="soup"></i></span><strong>Soto Ayam</strong><small>Rp 15rb</small></div>
+                  </div>
+                  <div class="ph-rowhead"><strong>Suasana Warung</strong><small>4.9 ★</small></div>
+                  <div class="ph-gallery"><span></span><span></span><span></span></div>
+                  <div class="ph-nav">
+                    <span class="is-on"><i data-lucide="house"></i></span>
+                    <span><i data-lucide="utensils"></i></span>
+                    <span><i data-lucide="heart"></i></span>
+                    <span><i data-lucide="user"></i></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="showcase-swipe">Geser untuk melihat pratinjau <i data-lucide="arrow-right" class="ico ico--sm"></i></p>
+      </div>
+    </section>
+
+    <!-- ===================== TECH STACK MARQUEE ===================== -->
+    <section class="stack" aria-label="Tools dan teknologi">
+      <div class="wrap stack-head">
+        <span class="kicker"><span class="kicker-dot kicker-dot--orange"></span>Tech Stack &amp; Tools</span>
+        <p>Tools dan teknologi yang saya pakai untuk membangun website &amp; aplikasi.</p>
+      </div>
+
+      <div class="marquee" aria-label="Daftar teknologi: HTML, CSS, JavaScript, PHP, Laravel, React, Node.js, MySQL, Bootstrap, Git, GitHub, dan Python">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span class="stack-item"><i class="devicon-html5-plain colored"></i><span>HTML</span></span>
+            <span class="stack-item"><i class="devicon-css3-plain colored"></i><span>CSS</span></span>
+            <span class="stack-item"><i class="devicon-javascript-plain colored"></i><span>JavaScript</span></span>
+            <span class="stack-item"><i class="devicon-php-plain colored"></i><span>PHP</span></span>
+            <span class="stack-item"><i class="devicon-laravel-original colored"></i><span>Laravel</span></span>
+            <span class="stack-item"><i class="devicon-react-original colored"></i><span>React</span></span>
+            <span class="stack-item"><i class="devicon-nodejs-plain colored"></i><span>Node.js</span></span>
+            <span class="stack-item"><i class="devicon-mysql-original colored"></i><span>MySQL</span></span>
+            <span class="stack-item"><i class="devicon-bootstrap-plain colored"></i><span>Bootstrap</span></span>
+            <span class="stack-item"><i class="devicon-git-plain colored"></i><span>Git</span></span>
+            <span class="stack-item"><i class="devicon-github-original logo-light"></i><span>GitHub</span></span>
+            <span class="stack-item"><i class="devicon-python-plain colored"></i><span>Python</span></span>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span class="stack-item"><i class="devicon-html5-plain colored"></i><span>HTML</span></span>
+            <span class="stack-item"><i class="devicon-css3-plain colored"></i><span>CSS</span></span>
+            <span class="stack-item"><i class="devicon-javascript-plain colored"></i><span>JavaScript</span></span>
+            <span class="stack-item"><i class="devicon-php-plain colored"></i><span>PHP</span></span>
+            <span class="stack-item"><i class="devicon-laravel-original colored"></i><span>Laravel</span></span>
+            <span class="stack-item"><i class="devicon-react-original colored"></i><span>React</span></span>
+            <span class="stack-item"><i class="devicon-nodejs-plain colored"></i><span>Node.js</span></span>
+            <span class="stack-item"><i class="devicon-mysql-original colored"></i><span>MySQL</span></span>
+            <span class="stack-item"><i class="devicon-bootstrap-plain colored"></i><span>Bootstrap</span></span>
+            <span class="stack-item"><i class="devicon-git-plain colored"></i><span>Git</span></span>
+            <span class="stack-item"><i class="devicon-github-original logo-light"></i><span>GitHub</span></span>
+            <span class="stack-item"><i class="devicon-python-plain colored"></i><span>Python</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="section about" id="about">
+      <div class="wrap about-grid">
+        <div class="about-intro reveal">
+          <span class="kicker"><span class="kicker-dot kicker-dot--green"></span>Tentang Saya</span>
+          <h2 class="section-title">Mengubah rasa ingin tahu menjadi <span class="hl-orange">karya nyata.</span></h2>
+        </div>
+        <div class="about-copy reveal">
+          <p>Saya adalah mahasiswa aktif semester 5 Program Studi S1 Teknik Informatika di Universitas Negeri Surabaya. Saya memiliki ketertarikan besar di bidang Web Development dan sedang aktif mempelajari serta menerapkan konsep pengembangan web modern melalui proyek kuliah maupun tim.</p>
+          <p>Saya senang belajar hal baru, berkolaborasi, dan mengembangkan solusi digital. Saya ingin terus bertumbuh sekaligus memberikan kontribusi positif di lingkungan teknologi.</p>
+          <div class="stats">
+            <div class="stat stat--orange"><strong><span class="stat-value" data-count="3.56" data-decimals="2">3.56</span><span class="stat-unit">/4.00</span></strong><small>IPK Terakhir</small></div>
+            <div class="stat stat--green"><strong><span class="stat-value" data-count="2024" data-from="2020">2024</span></strong><small>UNESA · Sejak</small></div>
+            <div class="stat stat--lav"><strong><span class="stat-value" data-count="8" data-pad="2">08</span></strong><small>Pelatihan &amp; Sertifikasi</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS GRID ===================== -->
+    <section class="section projects" id="projects">
+      <div class="wrap">
+        <div class="split-head">
+          <div class="reveal">
+            <span class="kicker"><span class="kicker-dot kicker-dot--purple"></span>Proyek Pilihan</span>
+            <h2 class="section-title">Proyek <span class="hl-purple">pilihan.</span></h2>
+          </div>
+          <p class="split-note reveal">Beberapa proyek yang pernah saya kerjakan dalam perjalanan belajar dan eksplorasi teknologi.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter proyek">
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Semua</button>
+          <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web Development</button>
+          <button class="filter-btn" type="button" data-filter="ml" aria-pressed="false">Machine Learning</button>
+          <button class="filter-btn" type="button" data-filter="data" aria-pressed="false">Data &amp; Machine Learning</button>
+        </div>
+
+        <div class="project-grid" id="projectGrid">
+          <article class="project-item project-card" data-category="web">
+            <div class="project-top"><span>01 / 06</span><span class="project-cat">Web Development</span></div>
+            <div class="project-visual visual-sky">
+              <span class="project-big" aria-hidden="true">01</span>
+              <span class="project-ico"><i data-lucide="landmark"></i></span>
+            </div>
+            <div class="project-info">
+              <h3>Website Kelurahan Betet</h3>
+              <p class="project-sub">Kota Kediri</p>
+              <p class="project-desc">Website untuk kebutuhan informasi dan layanan Kelurahan Betet.</p>
+              <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+            </div>
+          </article>
+
+          <article class="project-item project-card" data-category="web">
+            <div class="project-top"><span>02 / 06</span><span class="project-cat">Web Development</span></div>
+            <div class="project-visual visual-orange">
+              <span class="project-big" aria-hidden="true">02</span>
+              <span class="project-ico"><i data-lucide="utensils"></i></span>
+            </div>
+            <div class="project-info">
+              <h3>Website Warung Makan Bu Eni</h3>
+              <p class="project-sub">Website usaha kuliner</p>
+              <p class="project-desc">Website untuk memperkenalkan usaha kuliner dan menyajikan informasi kepada pelanggan.</p>
+              <div class="tags"><span>Web Design</span><span>Frontend</span></div>
+            </div>
+          </article>
+
+          <article class="project-item project-card" data-category="web">
+            <div class="project-top"><span>03 / 06</span><span class="project-cat">Web Development</span></div>
+            <div class="project-visual visual-purple">
+              <span class="project-big" aria-hidden="true">03</span>
+              <span class="project-ico"><i data-lucide="map"></i></span>
+            </div>
+            <div class="project-info">
+              <h3>Jelajah.in</h3>
+              <p class="project-sub">Smart Travel Planner</p>
+              <p class="project-desc">Konsep smart travel planner untuk membantu merencanakan perjalanan keliling Indonesia.</p>
+              <div class="tags"><span>React</span><span>Web App</span></div>
+            </div>
+          </article>
+
+          <article class="project-item project-card" data-category="ml">
+            <div class="project-top"><span>04 / 06</span><span class="project-cat">Machine Learning</span></div>
+            <div class="project-visual visual-sun">
+              <span class="project-big" aria-hidden="true">04</span>
+              <span class="project-ico"><i data-lucide="scan-search"></i></span>
+            </div>
+            <div class="project-info">
+              <h3>Deteksi Cacat Permukaan Logam</h3>
+              <p class="project-sub">ATT-YOLOv5n</p>
+              <p class="project-desc">Proyek machine learning untuk deteksi cacat pada permukaan logam menggunakan ATT-YOLOv5n.</p>
+              <div class="tags"><span>Python</span><span>Machine Learning</span><span>YOLO</span></div>
+            </div>
+          </article>
+
+          <article class="project-item project-card" data-category="data">
+            <div class="project-top"><span>05 / 06</span><span class="project-cat">Data &amp; ML</span></div>
+            <div class="project-visual visual-mint">
+              <span class="project-big" aria-hidden="true">05</span>
+              <span class="project-ico"><i data-lucide="chart-no-axes-combined"></i></span>
+            </div>
+            <div class="project-info">
+              <h3>Klasifikasi Dini Performa Akademik</h3>
+              <p class="project-sub">OULAD · Apache Spark · Random Forest</p>
+              <p class="project-desc">Klasifikasi performa akademik mahasiswa berdasarkan data learning analytics OULAD.</p>
+              <div class="tags"><span>Apache Spark</span><span>Random Forest</span><span>Big Data</span></div>
+            </div>
+          </article>
+
+          <article class="project-item project-card" data-category="web">
+            <div class="project-top"><span>06 / 06</span><span class="project-cat">Web Development</span></div>
+            <div class="project-visual visual-lav">
+              <span class="project-big" aria-hidden="true">06</span>
+              <span class="project-ico"><i data-lucide="monitor"></i></span>
+            </div>
+            <div class="project-info">
+              <h3>Website Portofolio</h3>
+              <p class="project-sub">Personal project</p>
+              <p class="project-desc">Website portofolio untuk menampilkan profil, pengalaman, kemampuan, dan proyek.</p>
+              <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+            </div>
+          </article>
+        </div>
+
+        <p class="project-footnote">* Tautan demo dan repository dapat ditambahkan setelah URL proyek tersedia.</p>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section class="section skills" id="skills">
+      <div class="wrap">
+        <div class="split-head">
+          <div class="reveal">
+            <span class="kicker"><span class="kicker-dot kicker-dot--orange"></span>Keahlian &amp; Teknologi</span>
+            <h2 class="section-title">Tools &amp; <span class="hl-orange">teknologi.</span></h2>
+          </div>
+          <p class="split-note reveal">Teknologi yang saya pelajari dan gunakan dalam proses pengembangan proyek.</p>
+        </div>
+
+        <div class="skill-grid">
+          <article class="skill-card skill-card--green reveal">
+            <div class="skill-head">
+              <span class="skill-num">01</span>
+              <span class="skill-ico"><i data-lucide="layout-template"></i></span>
+            </div>
+            <h3>Frontend</h3>
+            <div class="skill-chips">
+              <span class="schip"><i class="devicon-html5-plain colored"></i>HTML</span>
+              <span class="schip"><i class="devicon-css3-plain colored"></i>CSS</span>
+              <span class="schip"><i class="devicon-javascript-plain colored"></i>JavaScript</span>
+              <span class="schip"><i class="devicon-react-original colored"></i>React</span>
+              <span class="schip"><i class="devicon-bootstrap-plain colored"></i>Bootstrap</span>
+            </div>
+          </article>
+
+          <article class="skill-card skill-card--orange reveal">
+            <div class="skill-head">
+              <span class="skill-num">02</span>
+              <span class="skill-ico"><i data-lucide="server"></i></span>
+            </div>
+            <h3>Backend &amp; Database</h3>
+            <div class="skill-chips">
+              <span class="schip"><i class="devicon-nodejs-plain colored"></i>Node.js</span>
+              <span class="schip"><i class="devicon-express-original"></i>Express</span>
+              <span class="schip"><i class="devicon-php-plain colored"></i>PHP</span>
+              <span class="schip"><i class="devicon-laravel-original colored"></i>Laravel</span>
+              <span class="schip"><i class="devicon-mysql-original colored"></i>MySQL</span>
+            </div>
+          </article>
+
+          <article class="skill-card skill-card--lav reveal">
+            <div class="skill-head">
+              <span class="skill-num">03</span>
+              <span class="skill-ico"><i data-lucide="wrench"></i></span>
+            </div>
+            <h3>Tools &amp; Others</h3>
+            <div class="skill-chips">
+              <span class="schip"><i class="devicon-git-plain colored"></i>Git</span>
+              <span class="schip"><i class="devicon-github-original"></i>GitHub</span>
+              <span class="schip"><i class="devicon-python-plain colored"></i>Python</span>
+              <span class="schip"><i data-lucide="file-text" class="schip-ico"></i>Microsoft Office</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="soft-row">
+          <span class="soft-label">Also Me</span>
+          <span class="soft-chip">Problem Solving</span>
+          <span class="soft-chip">Teamwork</span>
+          <span class="soft-chip">Time Management</span>
+          <span class="soft-chip">Communication</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EXPERIENCE ===================== -->
+    <section class="section experience" id="experience">
+      <div class="wrap">
+        <div class="split-head">
+          <div class="reveal">
+            <span class="kicker"><span class="kicker-dot kicker-dot--green"></span>Perjalanan</span>
+            <h2 class="section-title">Pengalaman &amp; <span class="hl-purple">pendidikan.</span></h2>
+          </div>
+        </div>
+
+        <div class="exp-grid">
+          <div class="exp-col">
+            <h3 class="exp-label"><span class="exp-label-dot exp-label-dot--green"></span>Pendidikan</h3>
+            <article class="exp-card reveal">
+              <span class="exp-date exp-date--green">Agustus 2024 — Sekarang</span>
+              <h4>Universitas Negeri Surabaya</h4>
+              <p class="exp-role">S1 Teknik Informatika</p>
+              <p class="exp-note">IPK terakhir: 3.56 / 4.00</p>
+            </article>
+            <article class="exp-card reveal">
+              <span class="exp-date exp-date--green">2021 — 2024</span>
+              <h4>MAN 1 Kota Kediri</h4>
+              <p class="exp-role">Ilmu Pengetahuan Sosial</p>
+            </article>
+          </div>
+
+          <div class="exp-col">
+            <h3 class="exp-label"><span class="exp-label-dot exp-label-dot--orange"></span>Organisasi &amp; Kegiatan</h3>
+            <article class="exp-card reveal">
+              <span class="exp-date exp-date--orange">Juli 2025 — Agustus 2026</span>
+              <h4>Ketua Biro Olahraga (Badminton)</h4>
+              <p class="exp-role">Himpunan Mahasiswa Teknik Informatika UNESA</p>
+            </article>
+            <article class="exp-card reveal">
+              <span class="exp-date exp-date--orange">1 Oktober — 9 November 2025</span>
+              <h4>Panitia ISC</h4>
+              <p class="exp-role">Informatics Sport Championship · Himpunan Mahasiswa Teknik Informatika</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CERTIFICATIONS ===================== -->
+    <section class="section certs" id="certifications">
+      <div class="wrap">
+        <div class="split-head">
+          <div class="reveal">
+            <span class="kicker"><span class="kicker-dot kicker-dot--purple"></span>Continuous Learning</span>
+            <h2 class="section-title">Pelatihan &amp; <span class="hl-orange">sertifikasi.</span></h2>
+          </div>
+          <p class="split-note reveal">Komitmen untuk terus memperluas pengetahuan dan mengasah kemampuan.</p>
+        </div>
+
+        <div class="cert-list">
+          <div class="cert-row reveal">
+            <span class="cert-no">01</span>
+            <strong>AWS Cloud Practitioner Essentials</strong>
+            <small>19 Juli 2026</small>
+            <span class="cert-arrow"><i data-lucide="arrow-up-right"></i></span>
+          </div>
+          <div class="cert-row reveal">
+            <span class="cert-no">02</span>
+            <strong>Memulai Dasar Pemrograman untuk Menjadi Pengembang Software</strong>
+            <small>21 Agustus 2026</small>
+            <span class="cert-arrow"><i data-lucide="arrow-up-right"></i></span>
+          </div>
+          <div class="cert-row reveal">
+            <span class="cert-no">03</span>
+            <strong>Belajar Dasar Git dengan GitHub</strong>
+            <small>23 Agustus 2026</small>
+            <span class="cert-arrow"><i data-lucide="arrow-up-right"></i></span>
+          </div>
+          <div class="cert-row reveal">
+            <span class="cert-no">04</span>
+            <strong>Belajar Dasar AI</strong>
+            <small>26 Agustus 2026</small>
+            <span class="cert-arrow"><i data-lucide="arrow-up-right"></i></span>
+          </div>
+          <div class="cert-row reveal">
+            <span class="cert-no">05</span>
+            <strong>Belajar Dasar Pemrograman JavaScript</strong>
+            <small>14 September 2026</small>
+            <span class="cert-arrow"><i data-lucide="arrow-up-right"></i></span>
+          </div>
+          <div class="cert-row reveal">
+            <span class="cert-no">06</span>
+            <strong>Belajar Membuat Front-End Web untuk Pemula</strong>
+            <small>24 September 2026</small>
+            <span class="cert-arrow"><i data-lucide="arrow-up-right"></i></span>
+          </div>
+          <div class="cert-row reveal">
+            <span class="cert-no">07</span>
+            <strong>Belajar Membuat Aplikasi Web dengan React</strong>
+            <small>17 Oktober 2026</small>
+            <span class="cert-arrow"><i data-lucide="arrow-up-right"></i></span>
+          </div>
+          <div class="cert-row reveal">
+            <span class="cert-no">08</span>
+            <strong>Belajar Back-End Pemula dengan JavaScript</strong>
+            <small>18 November 2026</small>
+            <span class="cert-arrow"><i data-lucide="arrow-up-right"></i></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="contact-grid">
+          <div class="reveal">
+            <span class="kicker kicker--cream"><span class="kicker-dot kicker-dot--green"></span>Say Hello</span>
+            <h2 class="contact-title">Ada ide menarik?<br><span>Mari berkolaborasi.</span></h2>
+          </div>
+          <div class="contact-side reveal">
+            <p>Saya terbuka untuk kesempatan magang, kolaborasi proyek, dan diskusi seputar teknologi.</p>
+            <div class="contact-actions">
+              <a class="btn btn--orange" href="mailto:adiprants@gmail.com">Kirim email <i data-lucide="arrow-up-right"></i></a>
+              <a class="btn btn--ghost" href="assets/CV-Arya-Bagus-Adipranata.pdf" target="_blank" rel="noreferrer">Lihat CV PDF <i data-lucide="file-text"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-details">
+          <a class="contact-pill" href="mailto:adiprants@gmail.com"><i data-lucide="mail"></i>adiprants@gmail.com</a>
+          <a class="contact-pill" href="tel:+6285648374851"><i data-lucide="phone"></i>+62 856-4837-4851</a>
+          <a class="contact-pill" href="https://www.linkedin.com/in/arya-bagus-adipranata-5369403a8" target="_blank" rel="noreferrer">
+            <svg class="brand-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn <i data-lucide="arrow-up-right" class="ico ico--xs"></i>
+          </a>
+          <a class="contact-pill" href="https://github.com/aryprntaa" target="_blank" rel="noreferrer">
+            <svg class="brand-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            GitHub <i data-lucide="arrow-up-right" class="ico ico--xs"></i>
+          </a>
+          <a class="contact-pill" href="assets/CV-Arya-Bagus-Adipranata.pdf" target="_blank" rel="noreferrer"><i data-lucide="file-text"></i>CV PDF <i data-lucide="arrow-up-right" class="ico ico--xs"></i></a>
+          <span class="contact-pill contact-pill--static"><i data-lucide="map-pin"></i>Surabaya, Jawa Timur</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand brand--light" href="#home">arya<span>.</span></a>
+      <p>© <span id="year"></span> Arya Bagus Adipranata · Dibuat dengan HTML, CSS &amp; JavaScript</p>
+      <a class="footer-top" href="#home">Kembali ke atas <i data-lucide="arrow-up-right" class="ico ico--xs"></i></a>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Kembali ke atas">
+    <i data-lucide="arrow-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
