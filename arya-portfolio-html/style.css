@@ -917,6 +917,19 @@ svg.lucide { display: block; }
 
 .app-screen p { margin: 0; }
 
+/* Opsional: foto/screenshot asli untuk mengganti mockup CSS di Selected Projects.
+   Aktifkan <img class="app-screen-img"> di index.html setelah menaruh file di assets/. */
+.app-screen-img {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
 .scr-banner {
   position: relative;
   overflow: hidden;
@@ -2066,8 +2079,23 @@ svg.lucide { display: block; }
 
 .project-ico svg.lucide { width: 18px; height: 18px; }
 
+/* Opsional: gambar proyek di kartu Proyek Pilihan.
+   Aktifkan <img class="project-img"> di index.html setelah menaruh file di assets/. */
+.project-img {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.45s var(--ease);
+}
+
 .project-card:hover .project-big { transform: scale(1.07) translateY(2px); }
 .project-card:hover .project-ico { transform: rotate(-8deg); }
+.project-card:hover .project-img { transform: scale(1.04); }
 
 .project-info {
   display: flex;
@@ -2113,6 +2141,41 @@ svg.lucide { display: block; }
   font-size: 10.5px;
   font-weight: 700;
   line-height: 1.1;
+}
+
+/* Opsional: tautan repository / demo di tiap kartu proyek. */
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.project-link:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--cream);
+}
+
+.project-link svg.lucide {
+  width: 13px;
+  height: 13px;
 }
 
 .project-footnote {
@@ -2226,33 +2289,36 @@ svg.lucide { display: block; }
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 26px;
+  gap: 9px;
+  margin-top: 28px;
+}
+
+.soft-label,
+.soft-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
 }
 
 .soft-label {
-  display: inline-flex;
-  align-items: center;
-  padding: 9px 14px;
-  border-radius: 999px;
   background: var(--ink);
+  border-color: var(--ink);
   color: var(--cream);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  line-height: 1;
 }
 
 .soft-chip {
-  padding: 9px 16px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(19, 18, 16, 0.22);
-  background: rgba(255, 253, 247, 0.4);
+  border-color: rgba(19, 18, 16, 0.22);
+  background: rgba(255, 253, 247, 0.55);
   color: var(--ink);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
 }
 
 /* =========================================================
@@ -2360,8 +2426,7 @@ svg.lucide { display: block; }
 }
 
 .cert-row {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto 36px;
+  display: flex;
   align-items: center;
   gap: 14px;
   padding: 13px 16px;
@@ -2377,13 +2442,28 @@ svg.lucide { display: block; }
 }
 
 .cert-no {
+  flex: 0 0 44px;
   font-family: var(--font-display);
   font-size: 17px;
   letter-spacing: 0.04em;
   color: var(--orange);
 }
 
+/* Opsional: thumbnail sertifikat. Tanpa <img>, baris tetap rapi seperti sebelumnya. */
+.cert-thumb {
+  flex: 0 0 auto;
+  width: 68px;
+  height: 44px;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--cream);
+}
+
 .cert-row strong {
+  flex: 1 1 auto;
+  min-width: 0;
   font-size: 13.5px;
   font-weight: 700;
   letter-spacing: -0.005em;
@@ -2392,6 +2472,7 @@ svg.lucide { display: block; }
 }
 
 .cert-row small {
+  flex: 0 0 auto;
   font-size: 11.5px;
   font-weight: 500;
   color: var(--muted);
@@ -2399,6 +2480,7 @@ svg.lucide { display: block; }
 }
 
 .cert-arrow {
+  flex: 0 0 32px;
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -2844,18 +2926,21 @@ svg.lucide { display: block; }
   .project-desc { min-height: 0; }
 
   .cert-row {
-    grid-template-columns: 28px minmax(0, 1fr) 30px;
-    gap: 5px 10px;
+    flex-wrap: wrap;
+    gap: 6px 10px;
     padding: 12px 14px;
   }
 
-  .cert-no { align-self: start; padding-top: 1px; }
-  .cert-row small { grid-column: 2; grid-row: 2; white-space: normal; }
+  .cert-no { flex-basis: 28px; align-self: flex-start; padding-top: 1px; }
+  .cert-thumb { width: 56px; height: 38px; }
+  .cert-row strong { flex: 1 1 150px; }
+  .cert-row small { order: 3; margin-left: 38px; white-space: normal; }
   .cert-arrow {
-    grid-column: 3;
-    grid-row: 1 / span 2;
+    order: 4;
+    flex-basis: 28px;
     width: 28px;
     height: 28px;
+    margin-left: auto;
   }
 
   .footer-inner { justify-content: center; text-align: center; }
