@@ -409,3 +409,106 @@ function initMarqueeBoost() {
 if (!initMarqueeBoost()) {
   window.addEventListener("load", initMarqueeBoost, { once: true });
 }
+
+/* ---------------------------------------------------------
+   Lightbox sertifikat: klik baris pelatihan → tampilkan gambar
+   --------------------------------------------------------- */
+
+const certRows = Array.from(document.querySelectorAll(".cert-row[data-cert]"));
+const certModal = document.getElementById("certModal");
+
+if (certRows.length && certModal) {
+  const certModalImg = document.getElementById("certModalImg");
+  const certModalEmpty = document.getElementById("certModalEmpty");
+  const certModalPath = document.getElementById("certModalPath");
+  const certModalNo = document.getElementById("certModalNo");
+  const certModalTitle = document.getElementById("certModalTitle");
+  const certModalMeta = document.getElementById("certModalMeta");
+  const certModalClose = certModal.querySelector(".cert-modal__close");
+  const totalLabel = String(certRows.length).padStart(2, "0");
+  let certLastFocus = null;
+
+  const showCertImage = (src) => {
+    certModalEmpty.hidden = true;
+    certModalImg.hidden = true;
+    if (certModalPath) certModalPath.textContent = src;
+
+    if (!src) {
+      certModalEmpty.hidden = false;
+      return;
+    }
+
+    certModalImg.onload = () => {
+      certModalImg.hidden = false;
+      certModalEmpty.hidden = true;
+    };
+    certModalImg.onerror = () => {
+      certModalImg.hidden = true;
+      certModalEmpty.hidden = false;
+    };
+    certModalImg.src = src;
+
+    // Gambar yang sudah tersimpan di cache tidak memicu onload lagi
+    if (certModalImg.complete && certModalImg.naturalWidth > 0) {
+      certModalImg.onload();
+    }
+  };
+
+  const openCertModal = (row) => {
+    const title = row.querySelector("strong")?.textContent.trim() || "Sertifikat";
+    const meta = row.querySelector("small")?.textContent.trim() || "";
+    const no = row.querySelector(".cert-no")?.textContent.trim() || "";
+    const src = row.dataset.cert || "";
+
+    certModalTitle.textContent = title;
+    certModalMeta.textContent = meta;
+    certModalNo.textContent = `${no} / ${totalLabel}`;
+    certModalImg.alt = `Sertifikat ${title}`;
+    showCertImage(src);
+
+    certLastFocus = row;
+    certModal.hidden = false;
+
+    // Kompensasi lebar scrollbar agar halaman tidak bergeser saat dikunci
+    const scrollbarComp = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+    document.body.style.paddingRight = scrollbarComp ? `${scrollbarComp}px` : "";
+    document.body.classList.add("cert-modal-open");
+
+    certModalClose.focus({ preventScroll: true });
+  };
+
+  const closeCertModal = () => {
+    if (certModal.hidden) return;
+    certModal.hidden = true;
+    document.body.classList.remove("cert-modal-open");
+    document.body.style.paddingRight = "";
+    certModalImg.removeAttribute("src");
+
+    if (certLastFocus && typeof certLastFocus.focus === "function") {
+      certLastFocus.focus({ preventScroll: true });
+    }
+  };
+
+  certRows.forEach((row) => {
+    row.addEventListener("click", () => openCertModal(row));
+  });
+
+  certModal.querySelectorAll("[data-cert-close]").forEach((el) => {
+    el.addEventListener("click", closeCertModal);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (certModal.hidden) return;
+
+    if (event.key === "Escape") {
+      closeCertModal();
+      return;
+    }
+
+    if (event.key === "Tab") {
+      // Di dalam lightbox hanya tombol tutup yang bisa difokuskan
+      event.preventDefault();
+      certModalClose.focus({ preventScroll: true });
+    }
+  });
+}

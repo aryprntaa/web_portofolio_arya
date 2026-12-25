@@ -850,8 +850,9 @@ svg.lucide { display: block; }
 .showcase-panel {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(9px, 1.5vw, 18px);
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 22px);
   padding: clamp(12px, 1.8vw, 24px);
   border-radius: clamp(22px, 3vw, 34px);
   background: var(--lavender);
@@ -868,23 +869,51 @@ svg.lucide { display: block; }
   color: rgba(253, 248, 238, 0.78);
 }
 
-/* ---------- mini app screens ---------- */
+/* ---------- laptop mockups (Selected Projects) ---------- */
 
-.app-screen {
+.laptop {
   position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
-  aspect-ratio: 0.58;
-  border-radius: clamp(14px, 1.8vw, 22px);
+  transition: transform 0.45s var(--ease);
+}
+
+.laptop--feature {
+  grid-row: span 2;
+  align-self: center;
+}
+
+.app-screen {
+  --bezel: clamp(4px, 0.6vw, 8px);
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: clamp(8px, 0.9vw, 13px) clamp(8px, 0.9vw, 13px) 5px 5px;
   overflow: hidden;
-  background: #F2F6FC;
+  background: #17161d;
   color: #1B1B24;
   font-family: var(--font-body);
   font-size: 10px;
   line-height: 1.3;
-  box-shadow: 0 20px 34px -22px rgba(30, 10, 76, 0.5);
-  transition: transform 0.45s var(--ease), box-shadow 0.45s ease;
+  box-shadow: 0 28px 42px -26px rgba(20, 5, 60, 0.72), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  transition: box-shadow 0.45s ease;
+}
+
+/* Kamera laptop */
+.app-screen::before {
+  content: "";
+  position: absolute;
+  top: clamp(1.5px, 0.3vw, 3px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(3px, 0.35vw, 4px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #55535f;
+  z-index: 6;
 }
 
 .app-screen::after {
@@ -892,19 +921,43 @@ svg.lucide { display: block; }
   position: absolute;
   inset: -20% -40%;
   z-index: 5;
-  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.3) 50%, transparent 62%);
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.28) 50%, transparent 62%);
   transform: translateX(-120%);
   animation: screenSheen 7.5s ease-in-out infinite;
   pointer-events: none;
 }
 
-.showcase-panel .app-screen:nth-child(2)::after { animation-delay: 1.4s; }
-.showcase-panel .app-screen:nth-child(3)::after { animation-delay: 2.8s; }
+.showcase-panel .laptop:nth-child(2) .app-screen::after { animation-delay: 1.4s; }
+.showcase-panel .laptop:nth-child(3) .app-screen::after { animation-delay: 2.8s; }
+
+.laptop-base {
+  position: relative;
+  width: 112%;
+  margin-left: -6%;
+  height: clamp(8px, 0.85vw, 12px);
+  border-radius: 2px 2px 11px 11px;
+  background: linear-gradient(180deg, #4a4955 0%, #2c2b35 38%, #191820 100%);
+  box-shadow: 0 18px 26px -16px rgba(20, 5, 60, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.laptop-base::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 15%;
+  height: 46%;
+  border-radius: 0 0 7px 7px;
+  background: #0d0c12;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
 
 @media (hover: hover) {
-  .app-screen:hover {
-    transform: translateY(-8px) scale(1.015);
-    box-shadow: 0 32px 48px -24px rgba(20, 5, 60, 0.68);
+  .laptop:hover { transform: translateY(-6px); }
+
+  .laptop:hover .app-screen {
+    box-shadow: 0 36px 50px -24px rgba(20, 5, 60, 0.82), inset 0 0 0 1px rgba(255, 255, 255, 0.16);
   }
 }
 
@@ -917,17 +970,21 @@ svg.lucide { display: block; }
 
 .app-screen p { margin: 0; }
 
-/* Opsional: foto/screenshot asli untuk mengganti mockup CSS di Selected Projects.
+/* Sembunyikan mockup CSS saat screenshot asli sudah terpasang. */
+.app-screen:has(.app-screen-img) > :not(.app-screen-img) { display: none; }
+
+/* Screenshot proyek di dalam layar laptop (menutupi mockup CSS).
    Aktifkan <img class="app-screen-img"> di index.html setelah menaruh file di assets/. */
 .app-screen-img {
   position: absolute;
-  inset: 0;
+  inset: var(--bezel);
   z-index: 4;
-  width: 100%;
-  height: 100%;
+  width: calc(100% - (var(--bezel) * 2));
+  height: calc(100% - (var(--bezel) * 2));
   object-fit: cover;
   object-position: top center;
   display: block;
+  border-radius: 3px;
 }
 
 .scr-banner {
@@ -2079,18 +2136,55 @@ svg.lucide { display: block; }
 
 .project-ico svg.lucide { width: 18px; height: 18px; }
 
-/* Opsional: gambar proyek di kartu Proyek Pilihan.
-   Aktifkan <img class="project-img"> di index.html setelah menaruh file di assets/. */
-.project-img {
+/* Gambar proyek di kartu Proyek Pilihan — bisa diklik menuju repository GitHub. */
+.project-visual-link {
   position: absolute;
   inset: 0;
   z-index: 3;
+  display: block;
+  cursor: pointer;
+}
+
+.project-visual-link:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+  border-radius: 18px;
+}
+
+.project-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
   display: block;
   transition: transform 0.45s var(--ease);
+}
+
+.project-visual-link::after {
+  content: "Lihat repo ↗";
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(19, 18, 16, 0.82);
+  color: #FFF7ED;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  transition: background 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.project-visual-link:hover::after,
+.project-visual-link:focus-visible::after {
+  background: var(--orange);
+  transform: translateY(-2px);
 }
 
 .project-card:hover .project-big { transform: scale(1.07) translateY(2px); }
@@ -2286,24 +2380,26 @@ svg.lucide { display: block; }
 .schip svg.lucide { width: 15px; height: 15px; }
 
 .soft-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 20px;
 }
 
 .soft-label,
 .soft-chip {
   display: inline-flex;
   align-items: center;
-  padding: 9px 15px;
+  justify-content: center;
+  min-width: 0;
+  padding: 12px 14px;
   border-radius: 999px;
   border: 1.5px solid transparent;
   font-size: 11.5px;
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: 0.005em;
+  text-align: center;
   white-space: nowrap;
 }
 
@@ -2373,6 +2469,38 @@ svg.lucide { display: block; }
   box-shadow: 0 20px 32px -24px rgba(60, 40, 10, 0.45);
 }
 
+/* Kartu pendidikan: logo sekolah/kampus di kiri teks */
+.exp-card--edu {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.exp-logo {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  padding: 8px;
+  border: 1px solid rgba(19, 18, 16, 0.08);
+  border-radius: 18px;
+  background: #FFFFFF;
+  box-shadow: 0 10px 18px -16px rgba(60, 40, 10, 0.5);
+}
+
+.exp-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.exp-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 .exp-date {
   display: inline-flex;
   align-items: center;
@@ -2429,16 +2557,28 @@ svg.lucide { display: block; }
   display: flex;
   align-items: center;
   gap: 14px;
+  width: 100%;
   padding: 13px 16px;
   border: 1px solid rgba(19, 18, 16, 0.07);
   border-radius: 16px;
   background: var(--paper);
-  transition: transform 0.25s var(--ease), box-shadow 0.25s ease;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .cert-row:hover {
   transform: translateY(-2px);
+  border-color: rgba(255, 72, 0, 0.32);
   box-shadow: 0 16px 26px -20px rgba(60, 40, 10, 0.45);
+}
+
+.cert-row:active {
+  transform: translateY(0);
 }
 
 .cert-no {
@@ -2501,9 +2641,226 @@ svg.lucide { display: block; }
   transform: translate(2px, -2px);
 }
 
-.cert-row:hover .cert-arrow {
+.cert-row:hover .cert-arrow,
+.cert-row:focus-visible .cert-arrow {
   background: var(--ink);
   color: var(--cream);
+}
+
+.cert-row:hover .cert-arrow svg.lucide,
+.cert-row:focus-visible .cert-arrow svg.lucide {
+  transform: scale(1.12);
+}
+
+.cert-row:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 16px;
+}
+
+.cert-hint {
+  margin-top: 16px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* ---------- Lightbox pratinjau sertifikat ---------- */
+
+.cert-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: grid;
+  place-items: center;
+  padding: clamp(14px, 3vw, 36px);
+}
+
+.cert-modal[hidden] {
+  display: none;
+}
+
+.cert-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 12, 10, 0.74);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: certFade 0.2s ease both;
+}
+
+.cert-modal__panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(940px, 100%);
+  max-height: calc(100vh - 2 * clamp(14px, 3vw, 36px));
+  max-height: calc(100dvh - 2 * clamp(14px, 3vw, 36px));
+  margin: 0;
+  padding: 16px 16px 16px;
+  border-radius: 26px;
+  background: var(--paper);
+  box-shadow: 0 44px 90px -34px rgba(0, 0, 0, 0.75);
+  animation: certPop 0.28s var(--ease) both;
+}
+
+.cert-modal__close {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(19, 18, 16, 0.86);
+  color: #FFF7ED;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s var(--ease);
+}
+
+.cert-modal__close:hover {
+  background: var(--orange);
+  transform: rotate(90deg);
+}
+
+.cert-modal__close svg.lucide {
+  width: 18px;
+  height: 18px;
+}
+
+.cert-modal__stage {
+  flex: 1 1 auto;
+  display: grid;
+  place-items: center;
+  min-height: min(46vh, 360px);
+  padding: clamp(10px, 2vw, 18px);
+  overflow: auto;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(19, 18, 16, 0.09) 1px, transparent 0) 0 0 / 18px 18px,
+    var(--cream-deep);
+}
+
+.cert-modal__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(66vh, 640px);
+  max-height: min(66dvh, 640px);
+  object-fit: contain;
+  border-radius: 8px;
+  background: #FFFFFF;
+  box-shadow: 0 22px 44px -24px rgba(40, 25, 5, 0.6);
+}
+
+.cert-modal__img[hidden] {
+  display: none;
+}
+
+.cert-modal__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 28px 14px;
+  text-align: center;
+}
+
+.cert-modal__empty[hidden] {
+  display: none;
+}
+
+.cert-modal__empty-ico {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: rgba(19, 18, 16, 0.08);
+  color: var(--ink);
+}
+
+.cert-modal__empty-ico svg.lucide {
+  width: 24px;
+  height: 24px;
+}
+
+.cert-modal__empty-title {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.cert-modal__empty-note {
+  max-width: 360px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.cert-modal__empty-note code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(19, 18, 16, 0.08);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  color: var(--ink);
+}
+
+.cert-modal__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 0 6px 2px;
+}
+
+.cert-modal__no {
+  flex: 0 0 auto;
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  color: var(--orange);
+}
+
+.cert-modal__caption strong {
+  flex: 1 1 220px;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.cert-modal__caption small {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+body.cert-modal-open {
+  overflow: hidden;
+}
+
+@keyframes certFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes certPop {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 /* =========================================================
@@ -2836,6 +3193,12 @@ svg.lucide { display: block; }
   .skill-grid { grid-template-columns: 1fr; }
   .skill-card { min-height: 0; }
   .skill-card h3 { margin: 18px 0 14px; }
+
+  .soft-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
 }
 
 @media (max-width: 760px) {
@@ -2894,30 +3257,24 @@ svg.lucide { display: block; }
   .section { padding: 64px 0; }
 
   .showcase-panel {
-    display: flex;
-    overflow-x: auto;
-    gap: 12px;
-    padding: 13px;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 14px;
   }
 
-  .showcase-panel::-webkit-scrollbar { display: none; }
+  .laptop--feature { grid-row: auto; }
+  .laptop-base { height: 9px; }
+  .app-screen { --bezel: 5px; }
 
-  .app-screen {
-    flex: 0 0 min(74vw, 238px);
-    scroll-snap-align: center;
-    aspect-ratio: 0.6;
-  }
-
-  .showcase-swipe { display: flex; }
+  .showcase-swipe { display: none; }
 
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .stat { padding: 14px 11px 13px; border-radius: 16px; }
   .stat small { font-size: 8.5px; letter-spacing: 0.05em; }
 
   .exp-card { padding: 20px 18px; }
+  .exp-card--edu { gap: 14px; }
+  .exp-logo { width: 58px; height: 58px; padding: 6px; border-radius: 15px; }
 }
 
 @media (max-width: 640px) {
@@ -2943,6 +3300,14 @@ svg.lucide { display: block; }
     margin-left: auto;
   }
 
+  .cert-modal__panel { gap: 10px; padding: 10px 10px 12px; border-radius: 20px; }
+  .cert-modal__close { top: 18px; right: 18px; width: 36px; height: 36px; }
+  .cert-modal__stage { min-height: 220px; border-radius: 14px; }
+  .cert-modal__caption { gap: 3px 10px; padding: 0 4px 2px; }
+  .cert-modal__no { font-size: 14px; }
+  .cert-modal__caption strong { font-size: 14px; flex-basis: 180px; }
+  .cert-modal__caption small { font-size: 11.5px; }
+
   .footer-inner { justify-content: center; text-align: center; }
 }
 
@@ -2952,7 +3317,17 @@ svg.lucide { display: block; }
   .hero-icon { width: 30px; height: 30px; font-size: 17px; }
   .hero-icons { gap: 5px; }
 
+  .showcase-panel { gap: 14px; padding: 10px; }
+  .laptop-base { height: 7px; }
+  .laptop-base::before { border-radius: 0 0 5px 5px; }
+
   .skill-card { padding: 22px 20px 24px; }
+  .soft-chip, .soft-label { padding: 10px 13px; font-size: 11px; }
+
+  .exp-card--edu { gap: 12px; }
+  .exp-logo { width: 50px; height: 50px; padding: 5px; border-radius: 13px; }
+  .exp-card--edu h4 { font-size: 16.5px; }
+
   .cert-row { gap: 5px 8px; }
 
   .contact-actions .btn { flex: 1 1 auto; justify-content: center; }

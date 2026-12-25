@@ -9,18 +9,21 @@ Portofolio statis bertema cream editorial dengan aksen oranye & ungu, dibangun m
 ## Struktur
 - `index.html` — struktur dan konten website
 - `style.css` — desain, animasi, dan responsive layout
-- `script.js` — ikon, tahun footer, navigasi mobile, filter proyek, animasi reveal, count-up angka, scrollspy, dan efek interaktif
+- `script.js` — ikon, tahun footer, navigasi mobile, filter proyek, animasi reveal, count-up angka, scrollspy, lightbox sertifikat, dan efek interaktif
 - `assets/profile.png` — foto/ilustrasi potret latar transparan di hero
 - `assets/CV-Arya-Bagus-Adipranata.pdf` — CV PDF
+- `assets/logo-unesa.png`, `assets/logo-man1-kediri.png` — logo kampus/sekolah di kartu Pendidikan
 
 ## Catatan
 - Font (Anton, Plus Jakarta Sans), logo teknologi (Devicon), dan ikon (Lucide) diambil melalui CDN, jadi koneksi internet diperlukan untuk memuat aset tersebut.
-- Bagian **Selected Projects** (panel ungu + mockup layar & ponsel) serta marquee **Tech Stack** dibuat murni dengan HTML/CSS.
+- Bagian **Selected Projects** (panel ungu + mockup laptop & ponsel) serta marquee **Tech Stack** dibuat murni dengan HTML/CSS.
 - **Ganti foto:** timpa `assets/profile.png` dengan foto potongan latar transparan milikmu (rasio disarankan 3:4, misal 840×1120 px). Tidak perlu mengubah kode.
-- **Menambahkan gambar & link nanti:** semua slot sudah disiapkan dalam bentuk komentar di `index.html`. Taruh file gambar di folder `assets/`, lalu hapus tanda komentar `<!-- -->` pada baris yang sesuai:
-  - **Selected Projects** (panel ungu): `assets/project-kelurahan-betet.png`, `assets/project-jelajah-in.png`, `assets/project-warung-bu-eni.png` → aktifkan `<img class="app-screen-img">` (gambar akan menutupi mockup CSS).
-  - **Proyek Pilihan** (kartu proyek): `assets/project-*.png` → aktifkan `<img class="project-img">`, dan isi URL pada `<div class="project-links">` untuk repository/demo.
-  - **Pelatihan & sertifikasi**: `assets/cert-01.png` … `assets/cert-08.png` → aktifkan `<img class="cert-thumb">`. Tanpa gambar, tata letak baris tetap rapi.
+- **Gambar & link proyek:** screenshot proyek sudah terpasang di `assets/` dengan nama `project-kelurahan-betet.png`, `project-warung-bu-eni.png`, `project-jelajah-in.png`, `project-deteksi-cacat.png`, `project-klasifikasi-akademik.png`, dan `project-portofolio.png`. Link repository GitHub sudah ditambahkan pada tiap kartu Proyek Pilihan.
+  - **Selected Projects** (panel ungu): 3 screenshot ditampilkan dalam mockup **laptop landscape** (`16:10`) memakai `<img class="app-screen-img">` dengan gambar `assets/project-*.png`.
+  - **Proyek Pilihan** (kartu proyek): memakai `<img class="project-img">` di dalam `<a class="project-visual-link">` — gambar bisa diklik untuk langsung membuka repository GitHub proyek terkait.
+  - **Pelatihan & sertifikasi**: tiap baris adalah tombol (`button.cert-row[data-cert]`). Saat diklik, gambar sertifikat tampil di lightbox. Cukup simpan gambar dengan nama `assets/cert-01.png` … `assets/cert-08.png` (sesuai nomor baris) — tidak perlu mengubah kode. Jika gambar belum ada, lightbox menampilkan pesan bahwa gambar belum tersedia.
+- **Also Me:** baris chip di bawah kartu keahlian otomatis memakai 5 kolom sejajar (selebar grid kartu di atasnya) pada desktop, dan wrap rapi di layar kecil.
+- **Responsif:** layout sudah dioptimalkan untuk mobile (≤440px, ≤640px, ≤760px), tablet (≤920px, ≤1040px), dan desktop. Di mobile, 3 laptop Selected Projects tersusun vertikal dan kartu proyek menjadi 1 kolom.
 - Animasi (hero masuk, marquee berjalan, floating phones, tilt kartu, count-up, dll.) otomatis nonaktif bila pengguna mengaktifkan `prefers-reduced-motion`.
 
-Konten profil, pendidikan, IPK, pengalaman, sertifikasi, skill, dan proyek disusun berdasarkan CV. Tautan demo/repository tiap proyek belum ditambahkan karena tidak tercantum pada CV.
+Konten profil, pendidikan, IPK, pengalaman, sertifikasi, skill, dan proyek disusun berdasarkan CV. Tautan repository tiap proyek sudah ditambahkan sesuai URL GitHub yang diberikan.
