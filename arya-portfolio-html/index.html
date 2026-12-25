@@ -6,6 +6,13 @@
   <meta name="description" content="Portofolio Arya Bagus Adipranata — mahasiswa Teknik Informatika UNESA dan web developer.">
   <meta name="theme-color" content="#FBF4E6">
   <title>Web Portofolio Arya Bagus</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:title" content="Web Portofolio Arya Bagus">
+  <meta property="og:description" content="Portofolio Arya Bagus Adipranata — mahasiswa Teknik Informatika UNESA dan web developer.">
+  <meta property="og:image" content="assets/icon-512.png">
+  <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
@@ -522,12 +529,12 @@
           </article>
         </div>
 
-        <div class="soft-row">
+        <div class="soft-row" aria-label="Soft skill">
           <span class="soft-label">Also Me</span>
-          <span class="soft-chip">Problem Solving</span>
-          <span class="soft-chip">Teamwork</span>
-          <span class="soft-chip">Time Management</span>
-          <span class="soft-chip">Communication</span>
+          <button type="button" class="soft-chip" aria-pressed="false"><span class="soft-chip-dot" aria-hidden="true"></span>Problem Solving</button>
+          <button type="button" class="soft-chip" aria-pressed="false"><span class="soft-chip-dot" aria-hidden="true"></span>Teamwork</button>
+          <button type="button" class="soft-chip" aria-pressed="false"><span class="soft-chip-dot" aria-hidden="true"></span>Time Management</button>
+          <button type="button" class="soft-chip" aria-pressed="false"><span class="soft-chip-dot" aria-hidden="true"></span>Communication</button>
         </div>
       </div>
     </section>
@@ -599,62 +606,72 @@
         <div class="cert-list">
           <button class="cert-row reveal" type="button" data-cert="assets/cert-01.png" aria-haspopup="dialog" aria-label="Lihat gambar sertifikat AWS Cloud Practitioner Essentials">
             <span class="cert-no">01</span>
+            <img class="cert-thumb" src="assets/cert-01.png" alt="" loading="lazy">
             <strong>AWS Cloud Practitioner Essentials</strong>
             <small>19 Juli 2026</small>
             <span class="cert-arrow"><i data-lucide="maximize-2"></i></span>
           </button>
           <button class="cert-row reveal" type="button" data-cert="assets/cert-02.png" aria-haspopup="dialog" aria-label="Lihat gambar sertifikat Memulai Dasar Pemrograman untuk Menjadi Pengembang Software">
             <span class="cert-no">02</span>
+            <img class="cert-thumb" src="assets/cert-02.png" alt="" loading="lazy">
             <strong>Memulai Dasar Pemrograman untuk Menjadi Pengembang Software</strong>
             <small>21 Agustus 2026</small>
             <span class="cert-arrow"><i data-lucide="maximize-2"></i></span>
           </button>
           <button class="cert-row reveal" type="button" data-cert="assets/cert-03.png" aria-haspopup="dialog" aria-label="Lihat gambar sertifikat Belajar Dasar Git dengan GitHub">
             <span class="cert-no">03</span>
+            <img class="cert-thumb" src="assets/cert-03.png" alt="" loading="lazy">
             <strong>Belajar Dasar Git dengan GitHub</strong>
             <small>23 Agustus 2026</small>
             <span class="cert-arrow"><i data-lucide="maximize-2"></i></span>
           </button>
           <button class="cert-row reveal" type="button" data-cert="assets/cert-04.png" aria-haspopup="dialog" aria-label="Lihat gambar sertifikat Belajar Dasar AI">
             <span class="cert-no">04</span>
+            <img class="cert-thumb" src="assets/cert-04.png" alt="" loading="lazy">
             <strong>Belajar Dasar AI</strong>
             <small>26 Agustus 2026</small>
             <span class="cert-arrow"><i data-lucide="maximize-2"></i></span>
           </button>
           <button class="cert-row reveal" type="button" data-cert="assets/cert-05.png" aria-haspopup="dialog" aria-label="Lihat gambar sertifikat Belajar Dasar Pemrograman JavaScript">
             <span class="cert-no">05</span>
+            <img class="cert-thumb" src="assets/cert-05.png" alt="" loading="lazy">
             <strong>Belajar Dasar Pemrograman JavaScript</strong>
             <small>14 September 2026</small>
             <span class="cert-arrow"><i data-lucide="maximize-2"></i></span>
           </button>
           <button class="cert-row reveal" type="button" data-cert="assets/cert-06.png" aria-haspopup="dialog" aria-label="Lihat gambar sertifikat Belajar Membuat Front-End Web untuk Pemula">
             <span class="cert-no">06</span>
+            <img class="cert-thumb" src="assets/cert-06.png" alt="" loading="lazy">
             <strong>Belajar Membuat Front-End Web untuk Pemula</strong>
             <small>24 September 2026</small>
             <span class="cert-arrow"><i data-lucide="maximize-2"></i></span>
           </button>
           <button class="cert-row reveal" type="button" data-cert="assets/cert-07.png" aria-haspopup="dialog" aria-label="Lihat gambar sertifikat Belajar Membuat Aplikasi Web dengan React">
             <span class="cert-no">07</span>
+            <img class="cert-thumb" src="assets/cert-07.png" alt="" loading="lazy">
             <strong>Belajar Membuat Aplikasi Web dengan React</strong>
             <small>17 Oktober 2026</small>
             <span class="cert-arrow"><i data-lucide="maximize-2"></i></span>
           </button>
           <button class="cert-row reveal" type="button" data-cert="assets/cert-08.png" aria-haspopup="dialog" aria-label="Lihat gambar sertifikat Belajar Back-End Pemula dengan JavaScript">
             <span class="cert-no">08</span>
+            <img class="cert-thumb" src="assets/cert-08.png" alt="" loading="lazy">
             <strong>Belajar Back-End Pemula dengan JavaScript</strong>
             <small>18 November 2026</small>
             <span class="cert-arrow"><i data-lucide="maximize-2"></i></span>
           </button>
           <button class="cert-row reveal" type="button" data-cert="assets/cert-09.png" aria-haspopup="dialog" aria-label="Lihat gambar sertifikat Panitia ISC Teknik Informatika">
             <span class="cert-no">09</span>
+            <img class="cert-thumb" src="assets/cert-09.png" alt="" loading="lazy">
             <strong>Panitia ISC Teknik Informatika</strong>
-            <small>November 2025</small>
+            <small>1 Oktober - 9 November 2025</small>
             <span class="cert-arrow"><i data-lucide="maximize-2"></i></span>
           </button>
           <button class="cert-row reveal" type="button" data-cert="assets/cert-10.png" aria-haspopup="dialog" aria-label="Lihat gambar sertifikat Juara 1 Badminton Home Turnamen UKM UNESA">
             <span class="cert-no">10</span>
+            <img class="cert-thumb" src="assets/cert-10.png" alt="" loading="lazy">
             <strong>Juara 1 Badminton Home Turnamen UKM UNESA</strong>
-            <small>2025</small>
+            <small>28 - 29 November 2026</small>
             <span class="cert-arrow"><i data-lucide="maximize-2"></i></span>
           </button>
         </div>

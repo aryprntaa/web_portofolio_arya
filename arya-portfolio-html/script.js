@@ -411,6 +411,30 @@ if (!initMarqueeBoost()) {
 }
 
 /* ---------------------------------------------------------
+   "Also Me" soft-skill chips: interaktif (toggle)
+   --------------------------------------------------------- */
+
+const softChips = Array.from(document.querySelectorAll(".soft-chip"));
+softChips.forEach((chip) => {
+  chip.addEventListener("click", () => {
+    const active = chip.classList.toggle("is-active");
+    chip.setAttribute("aria-pressed", String(active));
+
+    // Micro-pop feedback
+    if (!prefersReducedMotion) {
+      chip.animate(
+        [
+          { transform: "scale(0.96)" },
+          { transform: "scale(1.04)" },
+          { transform: "" },
+        ],
+        { duration: 220, easing: "cubic-bezier(0.2, 0.65, 0.2, 1)" }
+      );
+    }
+  });
+});
+
+/* ---------------------------------------------------------
    Lightbox sertifikat: klik baris pelatihan → tampilkan gambar
    --------------------------------------------------------- */
 
